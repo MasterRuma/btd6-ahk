@@ -1,4 +1,7 @@
 MAP_COORDS := [[444, 280], [878, 280], [1289, 280], [444, 590], [878, 590], [1289, 590]]
+MAP_PAGE_FIRST_X := 664
+MAP_PAGE_GAP := 37
+MAP_PAGE_Y := 747
 
 MapSelection() {
     CheckFastTrack()
@@ -20,6 +23,10 @@ MapSelection() {
         SelectRandomMap()
     }
     LogMsg("Selected map: " MAPS[currentMap[1]][currentMap[2]][1])
+    if !overwriteSave && SearchImage("states\saved_game", "", 480, 820, 740, 1050) {
+        LogMsg("Script stopped to protect an existing save")
+        Reload()
+    }
     if MAPS[currentMap[1]][currentMap[2]][2].Count = 0 {
         LogMsg("Script stopped: no strategies registered for this map")
         Reload()
@@ -76,7 +83,7 @@ SelectMap(page, number) {
     page := page + (number - 1) // 6
     number := Mod(number - 1, 6) + 1
     GoToPage(page)
-    Click(MAP_COORDS[number][1], MAP_COORDS[number][2])
+    SlowClick(MAP_COORDS[number][1], MAP_COORDS[number][2])
     currentMap[2] := number
     currentMap[1] := page
     Sleep(1000)
@@ -94,17 +101,16 @@ CheckOwerwrite() {
 }
 
 GoToPage(page) {
-    While GetCurrentMapPage() != page {
-        Switch page {
-            Case 1,2,3,4,5:
-                ClickImage("buttons\beginner")
-            Case 6,7,8,9,10:
-                ClickImage("buttons\intermediate")
-            Case 11,12,13,14:
-                ClickImage("buttons\advanced")
-            Case 15,16,17:
-                ClickImage("buttons\expert")
-        }
+    if GetCurrentMapPage() = page {
+        return
+    }
+
+    SlowClick(MAP_PAGE_FIRST_X + MAP_PAGE_GAP * (page - 1), MAP_PAGE_Y)
+    MouseMove(mouseRest[1], mouseRest[2])
+    Sleep(1000)
+    if GetCurrentMapPage() != page {
+        LogMsg("Script stopped: could not open map page " page)
+        Reload()
     }
 }
 

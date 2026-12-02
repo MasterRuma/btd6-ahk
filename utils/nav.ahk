@@ -1,4 +1,8 @@
 Start() {
+    if WinActive(windowName) {
+        MouseMove(mouseRest[1], mouseRest[2])
+        Sleep(300)
+    }
     While WinActive(windowName) {
         Switch CheckMenuState() {
             Case "home":
@@ -38,13 +42,21 @@ Start() {
 HomeMenu() {
     CollectDailyReward()
     ; CollectAchievements()
-    ClickImage("buttons\play_home")
+    ClickImage("buttons\play_home", 1000, "", 840, 810, 1080, 1060)
     ClickImage("buttons\unlock_maps")
 }
 
 CheckMenuState() {
     for state in states {
-        if SearchImage("states\" state) {
+        switch state {
+            case "home":
+                matchFound := SearchImage("states\home", "", 840, 810, 1080, 1060)
+            case "map_selection":
+                matchFound := SearchImage("states\map_selection", "", 35, 110, 185, 225)
+            default:
+                matchFound := SearchImage("states\" state)
+        }
+        if matchFound {
             LogMsg(state)
             return state
         }

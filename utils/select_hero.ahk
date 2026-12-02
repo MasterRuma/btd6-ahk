@@ -12,7 +12,10 @@ ChangeHero(hero) {
         return
     }
     LogMsg("Changing the hero to " hero)
-    ClickImage("hero\change")
+    if !ClickImage("hero\change", 1000, "", 20, 985, 215, 1060) {
+        LogMsg("Could not open the hero menu; stopping the script")
+        Reload()
+    }
 
     pos := HERO_POSITIONS[hero]
     if pos > 14 {
@@ -50,7 +53,7 @@ ChangeHero(hero) {
 
 CheckHero(hero) {
     for style in HERO_SKINS[hero] {
-        if SearchImage("hero\" hero "\" style) {
+        if SearchImage("hero\" hero "\" style, "", 35, 880, 220, 1045) {
             return true
         }
     }

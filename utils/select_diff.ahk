@@ -12,7 +12,10 @@ SelectDifficulty() {
         return
     }
     SelectHero()
-    ClickImage("difficulty\" difficulty)
+    if !ClickImage("difficulty\" difficulty) {
+        LogMsg("Script stopped: could not click difficulty " difficultyNames[difficulty])
+        Reload()
+    }
     LogDifficulty()
 }
 
