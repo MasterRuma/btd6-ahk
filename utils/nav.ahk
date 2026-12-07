@@ -18,13 +18,11 @@ Start() {
                 Send("{Esc}")
                 Sleep(1500)
             Case "victory":
-                ClickImage("buttons\next")
+                ClickVictoryNext()
             Case "victory_menu":
-                ClickImage("buttons\home_victory", 2000)
-                ClickImage("buttons\home_apopalypse", 1250)
+                ClickVictoryHome()
             Case "defeat":
-                ClickImage("buttons\home_defeat_1", 2000)
-                ClickImage("buttons\home_defeat_2", 2000)
+                ClickDefeatHome()
             Case "claim_event":
                 ClickImage("buttons\claim_event", 1500)
             Case "reward":
@@ -53,6 +51,14 @@ CheckMenuState() {
                 matchFound := SearchImage("states\home", "", 840, 810, 1080, 1060)
             case "map_selection":
                 matchFound := SearchImage("states\map_selection", "", 35, 110, 185, 225)
+            case "apopalypse":
+                matchFound := SearchImage("states\apopalypse", "", 780, 270, 1140, 375)
+            case "victory_menu":
+                matchFound := CheckVictoryMenu()
+            case "victory":
+                matchFound := CheckVictoryIntro()
+            case "defeat":
+                matchFound := CheckDefeat()
             default:
                 matchFound := SearchImage("states\" state)
         }

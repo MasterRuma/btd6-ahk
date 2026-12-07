@@ -30,6 +30,7 @@ KEYS := Map(
     "village",      "{sc025}",
     "engineer",     "{sc026}",
     "beast",        "{sc017}",
+    "bloonscrapper", "{sc027}",
 
     "power1",       "{sc02a down}", ; Powers
     "power2",       "{sc02a up}",

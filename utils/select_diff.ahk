@@ -1,4 +1,5 @@
 SelectDifficulty() {
+    global difficulty := ""
     Switch userDifficulty {
         Case "hard","magic","double_hp","half_cash","alternate","impoppable","chimps":
             SelectHard()
@@ -8,58 +9,115 @@ SelectDifficulty() {
             SelectEasy()
     }
     if difficulty == "" {
-        LogMsg("Something went wrong in difficulty selection")
-        return
+        LogMsg("Script stopped: no supported difficulty was detected for " MAPS[currentMap[1]][currentMap[2]][1])
+        Reload()
     }
     SelectHero()
-    if !ClickImage("difficulty\" difficulty) {
+    if !SearchDifficultyMode(difficulty) {
         LogMsg("Script stopped: could not click difficulty " difficultyNames[difficulty])
         Reload()
     }
+    Click(x, y)
+    Sleep(1000)
     LogDifficulty()
 }
 
+SearchDifficultyMode(mode) {
+    static standard := [400, 440, 740, 850]
+    static regions := Map(
+        "easy", standard,
+        "medium", standard,
+        "hard", standard,
+        "primary", [790, 290, 1115, 575],
+        "deflation", [1125, 290, 1450, 575],
+        "military", [790, 290, 1115, 575],
+        "apopalypse", [1125, 290, 1450, 575],
+        "reverse", [790, 570, 1115, 875],
+        "magic", [790, 290, 1115, 575],
+        "double_hp", [1125, 290, 1450, 575],
+        "half_cash", [1450, 290, 1775, 575],
+        "alternate", [790, 570, 1115, 875],
+        "impoppable", [1125, 570, 1450, 875],
+        "chimps", [1450, 570, 1775, 875],
+    )
+    image := "difficulty\" mode
+    if regions.Has(mode) {
+        return SearchImage(image, "", regions[mode]*)
+    }
+    return SearchImage(image)
+}
+
+OpenDifficultyCategory(category) {
+    static bounds := Map(
+        "easy", [390, 190, 730, 590],
+        "medium", [790, 190, 1130, 590],
+        "hard", [1190, 190, 1530, 590],
+    )
+    region := bounds[category]
+    Loop 16 {
+        if ClickImage("difficulty\category_" category, 1000, "", region*) {
+            return
+        }
+        Sleep(200)
+    }
+    mapName := MAPS[currentMap[1]][currentMap[2]][1]
+    LogMsg("Script stopped: " category " difficulty category did not appear after selecting " mapName)
+    Reload()
+}
+
 SelectEasy() {
-    ClickImage("difficulty\category_easy")
+    OpenDifficultyCategory("easy")
     if userDifficulty == "deflation" and MapHas("deflation") {
-        if SearchImage("difficulty\deflation") {
+        if SearchDifficultyMode("deflation") {
             global difficulty := "deflation"
             return
         }
     }
+    if userDifficulty = "deflation" && isPostUnlockTrainingMode && trainingMonkeyType = "bloonscrapper" {
+        LogMsg("Script stopped: unlock Ancient Portal Deflation for Bloonscrapper training")
+        Reload()
+    }
     if userDifficulty ~= "primary|deflation" and MapHas("primary") {
-        if SearchImage("difficulty\primary") {
+        if SearchDifficultyMode("primary") {
             global difficulty := "primary"
             return
         }
     }
-    if SearchImage("difficulty\easy") and MapHas("easy") {
-        global difficulty := "easy"
+    if !MapHas("easy") {
         return
     }
+    Loop 12 {
+        if SearchDifficultyMode("easy") {
+            global difficulty := "easy"
+            return
+        }
+        Sleep(200)
+    }
+    LogMsg("Script stopped: Standard mode was not detected after clicking the Easy category")
+    Reload()
 }
 
 SelectMedium() {
-    ClickImage("difficulty\category_medium")
+    OpenDifficultyCategory("medium")
     if userDifficulty == "apopalypse" and MapHas("apopalypse") {
-        if SearchImage("difficulty\apopalypse") {
+        if SearchDifficultyMode("apopalypse") {
             global difficulty := "apopalypse"
             return
         }
     }
     if userDifficulty ~= "military|apopalypse" and MapHas("military") {
-        if SearchImage("difficulty\military") {
+        if SearchDifficultyMode("military") {
             global difficulty := "military"
             return
         }
     }
     if userDifficulty == "reverse" and MapHas("reverse") {
-        if SearchImage("difficulty\reverse") {
+        if SearchDifficultyMode("reverse") {
             global difficulty := "reverse"
             return
         }
     }
-    if SearchImage("difficulty\medium") and MapHas("medium") {
+    if SearchDifficultyMode("medium") and MapHas("medium") {
         global difficulty := "medium"
         return
     }
@@ -69,44 +127,44 @@ SelectMedium() {
 }
 
 SelectHard() {
-    ClickImage("difficulty\category_hard")
+    OpenDifficultyCategory("hard")
     if userDifficulty == "half_cash" and MapHas("half_cash") {
-        if SearchImage("difficulty\half_cash") {
+        if SearchDifficultyMode("half_cash") {
             global difficulty := "half_cash"
             return
         }
     }
     if userDifficulty ~= "double_hp|half_cash" and MapHas("double_hp") {
-        if SearchImage("difficulty\double_hp") {
+        if SearchDifficultyMode("double_hp") {
             global difficulty := "double_hp"
             return
         }
     }
     if userDifficulty ~= "magic|double_hp|half_cash" and MapHas("magic") {
-        if SearchImage("difficulty\magic") {
+        if SearchDifficultyMode("magic") {
             global difficulty := "magic"
             return
         }
     }
     if userDifficulty == "chimps" {
-        if SearchImage("difficulty\chimps") and MapHas("chimps") {
+        if SearchDifficultyMode("chimps") and MapHas("chimps") {
             global difficulty := "chimps"
             return
         }
     }
     if userDifficulty ~= "impoppable|chimps" and MapHas("impoppable") {
-        if SearchImage("difficulty\impoppable") {
+        if SearchDifficultyMode("impoppable") {
             global difficulty := "impoppable"
             return
         }
     }
     if userDifficulty ~= "alternate|impoppable|chimps" and MapHas("alternate") {
-        if SearchImage("difficulty\alternate") {
+        if SearchDifficultyMode("alternate") {
             global difficulty := "alternate"
             return
         }
     }
-    if SearchImage("difficulty\hard") and MapHas("hard") {
+    if SearchDifficultyMode("hard") and MapHas("hard") {
         global difficulty := "hard"
         return
     }

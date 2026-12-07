@@ -56,6 +56,11 @@ After opening BTD6, run the `main.ahk` script on the home menu, stage selection 
 The script can be stopped (and reloaded) with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> +
 <kbd>P</kbd>.
 
+Use `mapSelect=scrapyard_derby` with `difficulty=easy` to play Scrapyard Derby.
+The post-unlock XP workflow (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>)
+ends with four Ancient Portal Deflation wins for Bloonscrapper. Unlock the tower and the mode
+first, then assign Bloonscrapper to <kbd>;</kbd> in the game's Hotkeys settings.
+
 Set `enableFreeplayInsta=true` to collect an Insta Monkey in supported Freeplay strategies.
 With `enableFreePlayInstaRestart=true`, the script restarts the same map and difficulty
 after collecting the Insta Monkey and runs the strategy again. Set it to `false` to

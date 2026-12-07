@@ -49,5 +49,6 @@ MakeWindowActive(window := windowName) {
 }
 
 CheckDefeat() {
-    return SearchImage("states\defeat",,720,280,1210,410)
+    return SearchImage("states\defeat_alt", "", 720, 280, 1210, 410)
+        or SearchImage("states\defeat", "", 720, 280, 1210, 410)
 }

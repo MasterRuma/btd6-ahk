@@ -1,5 +1,6 @@
 SearchImage(imageName, options := "", xMin := 0, yMin := 0, xMax := 1920, yMax := 1080) {
-    if ImageSearch(&xCoord, &yCoord, xMin, yMin, xMax, yMax, options " *42 " A_ScriptDir "\img\" imageName ".png") {
+    variation := (imageName = "states\home" || imageName = "buttons\play_home") ? 60 : 42
+    if ImageSearch(&xCoord, &yCoord, xMin, yMin, xMax, yMax, options " *" variation " " A_ScriptDir "\img\" imageName ".png") {
         global x := xCoord
         global y := yCoord
         return true

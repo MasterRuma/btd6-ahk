@@ -47,16 +47,16 @@ SelectRandomMap() {
     Switch mapCategory {
         Case "beginner":
             SelectMap(1, Random(1, 25))
-        Case "intermediate":
-            SelectMap(6, Random(1, 25))
-        Case "advanced":
-            advancedMaps := []
+        Case "intermediate", "advanced":
+            firstPage := mapCategory = "intermediate" ? 6 : 11
+            lastPage := mapCategory = "intermediate" ? 10 : 14
+            categoryMaps := []
             for mapCoords in ALL_MAPS {
-                if mapCoords[1] >= 11 and mapCoords[1] <= 14 {
-                    advancedMaps.Push(mapCoords)
+                if mapCoords[1] >= firstPage and mapCoords[1] <= lastPage {
+                    categoryMaps.Push(mapCoords)
                 }
             }
-            randomMap := advancedMaps[Random(1, advancedMaps.Length)]
+            randomMap := categoryMaps[Random(1, categoryMaps.Length)]
             SelectMap(randomMap[1], randomMap[2])
         Case "expert":
             SelectMap(15, Random(1, 13))
@@ -69,8 +69,13 @@ SelectRandomMap() {
 SelectEventMap() {
     Loop {
         ClickImage("buttons\" mapCategory)
-        currentMap[1] := GetCurrentMapPage()
-        Loop 6 {
+        page := GetCurrentMapPage()
+        if !page {
+            LogMsg("Script stopped: could not recognize the event map page")
+            Reload()
+        }
+        currentMap[1] := page
+        Loop MAPS[page].Length {
             if ClickImage("events\" mapSelect "\" A_Index - 1) {
                 currentMap[2] := A_Index
                 return
@@ -115,17 +120,32 @@ GoToPage(page) {
 }
 
 CheckFastTrack() {
-    if SearchImage("buttons\fast_track") or SearchImage("buttons\fast_track_3"){
-        global fast_track := true
-    } else if SearchImage("buttons\fast_track_off") or SearchImage("buttons\fast_track_off_3") {
-        global fast_track := false
-    } else fast_track := "unavailable"
+    global fast_track := GetPerkState("fast_track",
+        ["fast_track", "fast_track_3"], ["fast_track_off", "fast_track_off_3"])
 }
 
 CheckDoubleCash() {
-    if SearchImage("buttons\double_cash") or SearchImage("buttons\double_cash_solo") or SearchImage("buttons\double_cash_3") {
-        global double_cash := true
-    } else if SearchImage("buttons\double_cash_off") or SearchImage("buttons\double_cash_solo_off") or SearchImage("buttons\double_cash_off_3")  {
-        global double_cash := false
-    } else double_cash := "unavailable"
+    global double_cash := GetPerkState("double_cash",
+        ["double_cash", "double_cash_solo", "double_cash_3"],
+        ["double_cash_off", "double_cash_solo_off", "double_cash_off_3"])
+}
+
+GetPerkState(perk, enabledImages, disabledImages) {
+    if SearchImage("buttons\" perk "_menu_on") {
+        return true
+    }
+    if SearchImage("buttons\" perk "_menu_off") {
+        return false
+    }
+    for image in enabledImages {
+        if SearchImage("buttons\" image) {
+            return true
+        }
+    }
+    for image in disabledImages {
+        if SearchImage("buttons\" image) {
+            return false
+        }
+    }
+    return "unavailable"
 }

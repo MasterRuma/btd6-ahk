@@ -25,7 +25,8 @@ global PostUnlockTrainingWorkflow := [
     ["mermonkey", 4],
     ["skywarden", 4],
     ["farm", 4],
-    ["beast", 6]
+    ["beast", 6],
+    ["bloonscrapper", 4]
 ]
 
 global SetupWorkflow := ["easy", "primary"]
@@ -104,11 +105,10 @@ ApplyTrainingConfig() {
 ApplyPostUnlockTrainingConfig() {
     global postUnlockTrainingIndex, mapSelect, userDifficulty, trainingMonkeyType
     mapSelect := "ancient_portal"
-    userDifficulty := "medium"
-
     if (postUnlockTrainingIndex <= PostUnlockTrainingWorkflow.Length) {
         item := PostUnlockTrainingWorkflow[postUnlockTrainingIndex]
         trainingMonkeyType := item[1]
+        userDifficulty := trainingMonkeyType = "bloonscrapper" ? "deflation" : "medium"
         LogMsg("Post-Unlock Training: Next monkey set to " trainingMonkeyType " (" item[2] " games)")
     }
 }

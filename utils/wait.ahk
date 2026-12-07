@@ -171,27 +171,60 @@ WaitForVictoryOrDefeat() {
     CheckPauseMenu()
     MouseMove(mouseRest[1], mouseRest[2])
     Loop {
-        if SearchImage("states\victory") {
-            Sleep(500)
-            ClickImage("buttons\next")
-            ClickImage("buttons\home_victory", 2000)
-            global victories := victories + 1
-            LogMsg("Victory")
-            break
+        if CheckVictoryMenu() {
+            if ClickVictoryHome() {
+                global victories := victories + 1
+                LogMsg("Victory")
+                return
+            }
+        } else if CheckVictoryIntro() {
+            ClickVictoryNext()
+        } else if CheckDefeat() {
+            if ClickDefeatHome() {
+                global defeats := defeats + 1
+                LogMsg("Defeat on round " currentRound)
+                return
+            }
+        } else {
+            CheckInterrupt()
+            UpdateRound()
+            StartRoundAfterPause()
         }
-        if CheckDefeat() {
-            Sleep(500)
-            ClickImage("buttons\home_defeat_1", 2000)
-            ClickImage("buttons\home_defeat_2", 2000)
-            global defeats := defeats + 1
-            LogMsg("Defeat on round " currentRound)
-            break
-        }
-        CheckInterrupt()
-        UpdateRound()
-        StartRoundAfterPause()
-        Sleep(2000)
+        Sleep(1000)
     }
+}
+
+CheckVictoryMenu() {
+    ; The same victory banner moves down on the results screen.
+    return SearchImage("states\victory", "", 680, 340, 1240, 510) or SearchImage("states\victory_menu")
+}
+
+CheckVictoryIntro() {
+    return SearchImage("states\victory_intro", "", 610, 80, 1320, 260) or SearchImage("states\victory")
+}
+
+ClickVictoryNext() {
+    return ClickImage("buttons\next_victory", 1000, "", 840, 815, 1090, 980) or ClickImage("buttons\next")
+}
+
+ClickVictoryHome() {
+    return ClickImage("buttons\home_victory_current", 2000, "", 640, 760, 800, 930)
+        or ClickImage("buttons\home_victory", 2000)
+        or ClickImage("buttons\home_apopalypse", 1250)
+}
+
+ClickDefeatHome() {
+    if ClickImage("buttons\home_defeat_3", 2000, "", 520, 690, 880, 940) {
+        return true
+    }
+    if SearchImage("buttons\home_defeat_label", "", 540, 850, 730, 940) {
+        ; The label sits below the clickable icon.
+        Click(x + 46, y - 80)
+        Sleep(2000)
+        return true
+    }
+    return ClickImage("buttons\home_defeat_1", 2000)
+        or ClickImage("buttons\home_defeat_2", 2000)
 }
 
 WaitForUpgrade(path, paragon := false) {
@@ -370,8 +403,7 @@ WaitForFreeplayInsta() {
         if CheckDefeat() {
             Sleep(500)
             ClickImage("buttons\next") 
-            ClickImage("buttons\home_defeat_1", 2000)
-            ClickImage("buttons\home_defeat_2", 2000)
+            ClickDefeatHome()
             LogMsg(A_ThisFunc "() | Defeat -  Found during freeplay on R" currentRound)
             return false
         }

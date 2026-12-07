@@ -4,6 +4,7 @@ Place(tower, asap := false) {
         return
     }
     type := TS[tower][1]
+    verifyPlacement := type = "bloonscrapper"
     x := TS[tower][2][1], y := TS[tower][2][2]
 
     if mouseRest[1] != 1 {
@@ -13,13 +14,13 @@ Place(tower, asap := false) {
         Loop {
             SendEvent(KEYS[type])
             Sleep(100)
-            if SearchImage("buttons\close_place", "", 1570, 85, 1635, 150) {
+            if TowerPlacementActive() {
                 break
             }
             if CheckDefeat() or SearchImage("states\victory") or CheckInstaMonkey() {
                 global defeated := true
                 LogMsg('Found defeat when placing ' tower '')
-                if detailedLogging or type ~= "mermonkey|desperado|skywarden" {
+                if detailedLogging or type ~= "mermonkey|desperado|skywarden|bloonscrapper" {
                     LogMsg('Make sure ' type ' hotkey is set to "' GetKeyName(RegExReplace(KEYS[type], "^\s*\{(.*)\}\s*$", "$1")) '"')
                 }
                 ScreenRecordDefeat()
@@ -32,12 +33,24 @@ Place(tower, asap := false) {
         }
     } else {
         SendEvent(KEYS[type])
-        Sleep(100)
+        Sleep(verifyPlacement ? 300 : 100)
+        if verifyPlacement && !TowerPlacementActive() {
+            LogMsg("Script stopped: unlock Bloonscrapper and assign its hotkey to semicolon (;)")
+            Reload()
+        }
     }
     MouseMove(x,y)
     Sleep(100)
     Click(x,y)          ; Place Tower
     Sleep(200)
+    if verifyPlacement && TowerPlacementActive() {
+        LogMsg("Script stopped: could not place Bloonscrapper at " x ", " y)
+        Reload()
+    }
+}
+
+TowerPlacementActive() {
+    return SearchImage("buttons\close_place", "", 1570, 85, 1635, 150)
 }
 
 Targeting(tower, tabCount, option := false) {
@@ -145,6 +158,9 @@ GetRandom(ground_position := "", water_position := "") {
     }
 
     for _, tower in allTowers {
+        if tower = "bloonscrapper" && trainingTower != tower {
+            continue
+        }
         isBanned := false
         for _, b in banned {
             if (tower = b) {
@@ -496,7 +512,7 @@ global allTowers := [
     "dart","boomer","bomb","tack","ice","glue", "desperado",
     "sniper","sub","boat","ace","heli","mortar","dartling",
     "wizard","super","ninja","alch","druid", "mermonkey", "skywarden",
-    "farm", "spike","village","engineer","beast"
+    "farm", "spike","village","engineer","beast","bloonscrapper"
 ]
 
 global bannedTowers := Map(
@@ -504,17 +520,17 @@ global bannedTowers := Map(
     "primary", [
         "sniper","sub","boat","ace","heli","mortar","dartling",
         "wizard","super","ninja","alch","druid", "mermonkey", "skywarden",
-        "farm", "spike","village","engineer","beast"
+        "farm", "spike","village","engineer","beast","bloonscrapper"
     ],
     "military", [
         "dart","boomer","bomb","tack","ice","glue", "desperado",
         "wizard","super","ninja","alch","druid", "mermonkey", "skywarden",
-        "farm", "spike","village","engineer","beast"
+        "farm", "spike","village","engineer","beast","bloonscrapper"
     ],
     "magic", [
         "dart","boomer","bomb","tack","ice","glue", "desperado",
         "sniper","sub","boat","ace","heli","mortar","dartling",
-        "farm", "spike","village","engineer","beast"
+        "farm", "spike","village","engineer","beast","bloonscrapper"
     ],
     "chimps", [
         "farm"
@@ -525,7 +541,7 @@ global nonWaterTowers := [
     "dart","boomer","bomb","tack","glue", "desperado",
     "sniper","ace","heli","mortar","dartling",
     "wizard","super","ninja","alch","druid", "skywarden",
-    "farm", "spike","village","engineer","beast"
+    "farm", "spike","village","engineer","beast","bloonscrapper"
 ]
 
 global nonLandTowers := [

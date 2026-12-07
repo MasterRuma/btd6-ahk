@@ -42,42 +42,43 @@ global MAPS := [
     ],
     ; Page 6  - Intermediate
     [
+        ["Scrapyard Derby", SCRAPYARD_DERBY_DATA],
         ["Lost Crevasse", LOST_CREVASSE_DATA],
         ["Luminous Cove", LUMINOUS_COVE_DATA],
         ["Ancient Portal", ANCIENT_PORTAL_DATA],
         ["Sulfur Springs", SULFUR_SPRINGS_DATA],
         ["Water Park", WATER_PARK_DATA],
-        ["Polyphemus", POLYPHEMUS_DATA],
     ],
     ; Page 7  - Intermediate
     [
+        ["Polyphemus", POLYPHEMUS_DATA],
         ["Covered Garden", COVERED_GARDEN_DATA],
         ["Quarry", QUARRY_DATA],
         ["Quiet Street", QUIET_STREET_DATA],
         ["Bloonarius Prime", BLOONARIUS_PRIME_DATA],
         ["Balance", BALANCE_DATA],
-        ["Encrypted", ENCRYPTED_DATA],
     ],
     ; Page 8  - Intermediate
     [
+        ["Encrypted", ENCRYPTED_DATA],
         ["Bazaar", BAZAAR_DATA],
         ["Adora's Temple", ADORAS_TEMPLE_DATA],
         ["Spring Spring", SPRING_SRPING_DATA],
         ["KartsNDarts", KARTSNDARTS_DATA],
         ["Moon Landing", MOON_LANDING_DATA],
-        ["Haunted", HAUNTED_DATA],
     ],
     ; Page 9  - Intermediate
     [
+        ["Haunted", HAUNTED_DATA],
         ["Downstream", DOWNSTREAM_DATA],
         ["Firing Range", FIRING_RANGE_DATA],
         ["Cracked", CRACKED_DATA],
         ["Streambed", STREAMBED_DATA],
         ["Chutes", CHUTES_DATA],
-        ["Rake", RAKE_DATA],
     ],
     ; Page 10 - Intermediate
     [
+        ["Rake", RAKE_DATA],
         ["Spice Islands", SPICE_ISLANDS_DATA],
     ],
     ; Page 11 - Advanced

@@ -23,3 +23,4 @@
 #Include luminous_cove\main.ahk
 #Include lost_crevasse\main.ahk
 #Include ancient_portal\main.ahk
+#Include scrapyard_derby\main.ahk
