@@ -13,7 +13,7 @@ SelectDifficulty() {
         Reload()
     }
     SelectHero()
-    if !SearchDifficultyMode(difficulty) {
+    if !SearchDifficultyMode(difficulty, difficulty = "impoppable" ? 12 : 1) {
         LogMsg("Script stopped: could not click difficulty " difficultyNames[difficulty])
         Reload()
     }
@@ -22,7 +22,7 @@ SelectDifficulty() {
     LogDifficulty()
 }
 
-SearchDifficultyMode(mode) {
+SearchDifficultyMode(mode, attempts := 1) {
     static standard := [400, 440, 740, 850]
     static regions := Map(
         "easy", standard,
@@ -41,10 +41,16 @@ SearchDifficultyMode(mode) {
         "chimps", [1450, 570, 1775, 875],
     )
     image := "difficulty\" mode
-    if regions.Has(mode) {
-        return SearchImage(image, "", regions[mode]*)
+    region := regions.Get(mode, [])
+    Loop attempts {
+        if SearchImage(image, "", region*) {
+            return true
+        }
+        if A_Index < attempts {
+            Sleep(200)
+        }
     }
-    return SearchImage(image)
+    return false
 }
 
 OpenDifficultyCategory(category) {
@@ -86,12 +92,9 @@ SelectEasy() {
     if !MapHas("easy") {
         return
     }
-    Loop 12 {
-        if SearchDifficultyMode("easy") {
-            global difficulty := "easy"
-            return
-        }
-        Sleep(200)
+    if SearchDifficultyMode("easy", 12) {
+        global difficulty := "easy"
+        return
     }
     LogMsg("Script stopped: Standard mode was not detected after clicking the Easy category")
     Reload()
@@ -152,10 +155,23 @@ SelectHard() {
             return
         }
     }
-    if userDifficulty ~= "impoppable|chimps" and MapHas("impoppable") {
-        if SearchDifficultyMode("impoppable") {
+    if userDifficulty = "impoppable" or userDifficulty = "chimps" {
+        hasImpoppableStrategy := MapHas("impoppable")
+        if hasImpoppableStrategy && SearchDifficultyMode("impoppable", 12) {
             global difficulty := "impoppable"
             return
+        }
+        if userDifficulty = "impoppable" && MAP_LOCATIONS.Has(mapSelect) {
+            mapData := MAPS[currentMap[1]][currentMap[2]]
+            if !mapData[2].Has("impoppable") {
+                reason := "no Impoppable strategy is registered"
+            } else if !hasImpoppableStrategy {
+                reason := "no Impoppable strategy matches the active Fast Track and Double Cash settings"
+            } else {
+                reason := "could not detect the Impoppable button (complete Alternate Bloons Rounds if it is locked)"
+            }
+            LogMsg("Script stopped on " mapData[1] ": " reason)
+            Reload()
         }
     }
     if userDifficulty ~= "alternate|impoppable|chimps" and MapHas("alternate") {
@@ -184,8 +200,11 @@ MapHas(diff) {
     
     variants := mapData[diff]
     if Type(variants[1]) = "Func" { ; simple format
+        if !CheckModifiersForVariant(variants) {
+            return false
+        }
         global selectedMode := variants
-        return CheckModifiersForVariant(variants)
+        return true
     }
     
     for variant in variants {       ; multiple available maps

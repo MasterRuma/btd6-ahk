@@ -14,41 +14,30 @@ UpdateMouseRest(towers*) {
 }
 
 CheckLevelUp() {
-    if SearchImage("states\level_up") {
-        global toweropen
-        okMsg := false
-
-        LogMsg("Level up detected")
-        Click(6, 4)
-        Sleep(2000)
-
-        Loop {
+    dismissed := false
+    Loop 4 {
+        if SearchImage("states\level_up_current", "", 800, 525, 1120, 640)
+            or SearchImage("states\level_up", "", 982, 537, 1084, 603) {
+            LogMsg("Level up detected")
             Click(6, 4)
-            Sleep(2000)
-            
-            if !SearchImage("states\level_up2", "*10", 1675, 10, 1865, 75){
-                break
-            }
-
-            if SearchImage("states\victory") or CheckInstaMonkey() {
-                global defeated := true
-                LogMsg(A_ThisFunc "() | Found victory on R" currentRound )
-                break
-            }
-
-            ; clear the first time getting MK interrupt message
-            if ClickImage("buttons\ok", , "*Trans0xFF00FF", 760, 660, 1160, 860) {
-                okMsg := true
-            }
+        } else if SearchImage("states\monkey_knowledge_point", "", 650, 700, 1270, 830) {
+            LogMsg("Monkey Knowledge point detected")
+            Click(960, 505)  ; Collect the book in the center of the reward screen.
+        } else {
+            break
         }
-
-        ; reselects the tower if the MK interrupt message occurs
-        if okMsg && toweropen != "" {
-            Open(toweropen)
-            LogMsg(A_ThisFunc "() | Cleared in game message", true)
-        }
-        MouseMove(mouseRest[1], mouseRest[2])
+        dismissed := true
+        Sleep(1250)
     }
+    if !dismissed {
+        return false
+    }
+    if SearchImage("states\victory") or CheckInstaMonkey() {
+        global defeated := true
+        LogMsg(A_ThisFunc "() | Found victory on R" currentRound)
+    }
+    MouseMove(mouseRest[1], mouseRest[2])
+    return true
 }
 
 CheckInstaMonkey() {
@@ -382,6 +371,7 @@ StartFreePlay() {
             LogMsg(A_ThisFunc "() | Defeat - Found during normal rounds. No longer able to start freeplay")
             return false
         }
+        CheckLevelUp()
         CheckInGameMsg()
         UpdateRound()
         StartRoundAfterPause()

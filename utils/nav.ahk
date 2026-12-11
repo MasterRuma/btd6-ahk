@@ -45,6 +45,9 @@ HomeMenu() {
 }
 
 CheckMenuState() {
+    if CheckLevelUp() {
+        return
+    }
     for state in states {
         switch state {
             case "home":

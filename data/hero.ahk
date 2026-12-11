@@ -1,6 +1,6 @@
 HERO_SKINS := Map(
     "quincy", ["normal", "cyber", "wolfpack"],
-    "gwendolin", ["normal", "scientist", "harlegwen", "firecracker"],
+    "gwendolin", ["normal", "normal_alt", "scientist", "harlegwen", "firecracker"],
     "striker_jones", ["normal", "biker", "octo"],
     "obyn", ["normal", "ocean", "mountain", "skeletor"],
     "dan_d_monkey", ["normal", "heman"],
