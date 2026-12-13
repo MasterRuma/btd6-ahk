@@ -1,4 +1,5 @@
 #Include easy.ahk
+; #Include medium.ahk // LEVELUP DETECT
 #Include hard.ahk
 #Include primary.ahk
 #Include ftdc_impoppable.ahk

@@ -203,7 +203,8 @@ ClickVictoryHome() {
 }
 
 ClickDefeatHome() {
-    if ClickImage("buttons\home_defeat_3", 2000, "", 520, 690, 880, 940) {
+    if ClickImage("buttons\home_defeat_current", 2000, "", 520, 690, 880, 940)
+        or ClickImage("buttons\home_defeat_3", 2000, "", 520, 690, 880, 940) {
         return true
     }
     if SearchImage("buttons\home_defeat_label", "", 540, 850, 730, 940) {

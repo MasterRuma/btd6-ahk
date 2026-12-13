@@ -81,7 +81,7 @@ CheckSettings() {
     if ClickImage("buttons\auto_start") {
         LogMsg("Enabled auto start")
     }
-    if ClickImage("buttons\game_hints") {
+    if ClickImage("buttons\game_hints", 1000, "", 1030, 335, 1260, 410) {
         LogMsg("Disabled game hints")
     }
     if ClickImage("buttons\drag_and_drop") {

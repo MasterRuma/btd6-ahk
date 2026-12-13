@@ -1,5 +1,15 @@
 SearchImage(imageName, options := "", xMin := 0, yMin := 0, xMax := 1920, yMax := 1080) {
-    variation := (imageName = "states\home" || imageName = "buttons\play_home") ? 60 : 42
+    switch imageName {
+        ; Allow softened or sharpened edges only for these region-limited crops.
+        case "states\defeat_current", "buttons\home_defeat_current", "states\level_up_current", "buttons\game_hints":
+            variation := 80
+        case "states\home", "buttons\play_home":
+            variation := 60
+        case "difficulty\category_medium":
+            variation := 55
+        default:
+            variation := 42
+    }
     if ImageSearch(&xCoord, &yCoord, xMin, yMin, xMax, yMax, options " *" variation " " A_ScriptDir "\img\" imageName ".png") {
         global x := xCoord
         global y := yCoord
